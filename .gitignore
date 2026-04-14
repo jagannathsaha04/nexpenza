@@ -1,0 +1,34 @@
+# Backend - Java/Maven
+backend/target/
+backend/.classpath
+backend/.project
+backend/.settings/
+backend/*.class
+backend/*.jar
+backend/*.war
+backend/.DS_Store
+
+# Frontend - Node
+nexpenza-frontend/node_modules/
+nexpenza-frontend/dist/
+nexpenza-frontend/.DS_Store
+nexpenza-frontend/*.local
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.vs/
+*.suo
+*.user
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+.env.*.local

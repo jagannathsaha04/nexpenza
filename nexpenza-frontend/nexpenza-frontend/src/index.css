@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light mode */
+    --surface: 0 0% 100%;
+    --surface-subtle: 220 14% 96%;
+    --surface-raised: 220 14% 98%;
+    --surface-overlay: 220 14% 93%;
+
+    --border: 220 13% 87%;
+    --border-subtle: 220 13% 93%;
+
+    --text-primary: 222 47% 11%;
+    --text-secondary: 215 19% 35%;
+    --text-muted: 215 16% 55%;
+
+    --accent: 251 91% 60%;
+    --accent-hover: 251 91% 52%;
+    --accent-subtle: 251 91% 95%;
+    --accent-foreground: 0 0% 100%;
+
+    --success: 152 69% 31%;
+    --success-subtle: 152 69% 94%;
+
+    --warning: 36 100% 40%;
+    --warning-subtle: 36 100% 94%;
+
+    --danger: 0 84% 53%;
+    --danger-subtle: 0 84% 95%;
+  }
+
+  .dark {
+    --surface: 222 47% 8%;
+    --surface-subtle: 222 39% 10%;
+    --surface-raised: 222 39% 12%;
+    --surface-overlay: 222 39% 15%;
+
+    --border: 222 20% 20%;
+    --border-subtle: 222 20% 16%;
+
+    --text-primary: 210 40% 96%;
+    --text-secondary: 215 20% 70%;
+    --text-muted: 215 16% 45%;
+
+    --accent: 251 91% 65%;
+    --accent-hover: 251 91% 72%;
+    --accent-subtle: 251 91% 12%;
+    --accent-foreground: 0 0% 100%;
+
+    --success: 152 69% 45%;
+    --success-subtle: 152 69% 8%;
+
+    --warning: 36 100% 52%;
+    --warning-subtle: 36 100% 8%;
+
+    --danger: 0 84% 60%;
+    --danger-subtle: 0 84% 9%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-surface text-text-primary font-sans antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  ::selection {
+    @apply bg-accent/20 text-text-primary;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-text-muted;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-surface/80 backdrop-blur-xl border border-border;
+  }
+
+  .card {
+    @apply bg-surface-raised border border-border rounded-2xl;
+  }
+
+  .skeleton {
+    @apply rounded-lg bg-gradient-to-r from-surface-raised via-surface-overlay to-surface-raised bg-[length:200%_100%] animate-shimmer;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-accent to-violet-400 bg-clip-text text-transparent;
+  }
+
+  .focus-ring {
+    @apply outline-none ring-2 ring-accent/40 ring-offset-2 ring-offset-surface;
+  }
+
+  /* Animated gradient orbs in background */
+  .orb {
+    @apply absolute rounded-full blur-3xl opacity-30 pointer-events-none;
+    animation: float 8s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(2%, 2%) scale(1.03); }
+    66% { transform: translate(-1%, 1%) scale(0.97); }
+  }
+}
